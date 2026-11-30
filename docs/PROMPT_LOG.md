@@ -28,3 +28,11 @@ These related prompts guided setup and troubleshooting rather than introducing n
 - The original and revised **EduTrack — Lagonoy High School Inc.** design PDFs were supplied in the conversation and informed the interface.
 - The application is a demonstration prototype. Accounts, evaluation responses, approvals and statistics are simulated; browser storage is not a production backend.
 - The exact GitHub repository URL was not included in the conversation history available for this update. Replace the placeholder in `README.md` before submitting the project.
+
+## HCI final iteration (30 November 2026)
+
+**User request:** “Both attached are our current UI design as well as the presentation template for our upcoming HCI Final presentation. I need you to update the code to align with the new design as well as the requirements of the presentation.”
+
+**Source materials:** the revised 80-page EduTrack Figma-export PDF and five-page HCI final presentation template.
+
+**Implementation notes:** Added teacher-selection and evaluation-history flows; class adviser/general-staff questionnaires; staff survey creation/editing; subject catalog management; teacher/adviser rankings and individual profiles; improved focus/dialog behavior; before/after screenshots and documentation templates for testing, audit, and presentation. All results remain mock/demo data. No user-study or accessibility scores were generated as claims.

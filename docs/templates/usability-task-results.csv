@@ -1,0 +1,9 @@
+Task ID,Participant code,User role,Task scenario,Version (Initial or Final),Completed without critical error (Yes or No),Assistance required (Yes or No),Time seconds,Critical errors count,Observation notes
+T01,,,Sign in to the student demo portal,,,,,,
+T02,,,Select grade subject and assigned teacher,,,,,,
+T03,,,Complete teacher ratings and submit evaluation,,,,,,
+T04,,,Save a facility draft and resume it,,,,,,
+T05,,,Find a completed evaluation in history,,,,,,
+T06,,,Staff: approve or lock a survey with confirmation,,,,,,
+T07,,,Staff: edit survey draft and manage SH subject availability,,,,,,
+T08,,,Staff: compare teacher rankings and open teacher profile,,,,,,

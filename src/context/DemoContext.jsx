@@ -1,5 +1,5 @@
 import {createContext,useContext,useState,useEffect,useCallback} from 'react';
-import {countAnswers,itemKey,questionsFor} from '../data/mockData';
+import {countAnswers,itemKey,questionsFor,DEFAULT_SURVEY_DRAFTS,SH_SUBJECTS} from '../data/mockData';
 
 const STORAGE_KEY='edutrack-hci-react-v2';
 const DemoContext=createContext(null);
@@ -15,6 +15,8 @@ export function freshState(){
       'facility:restrooms':{ratings:[4,4,4,4,4,4],comment:'',submitted:'12 Nov 2026'},
     },
     surveyLive:{teachers:true,facilities:true,advisers:false,general:false},
+    surveyDrafts:DEFAULT_SURVEY_DRAFTS,
+    catalog:SH_SUBJECTS,
   };
 }
 function readState(){
@@ -24,7 +26,7 @@ function readState(){
   return freshState();
 }
 export function DemoProvider({children}){
-  const [data,setData]=useState(readState);
+  const [data,setData]=useState(()=>({...freshState(),...readState()}));
   const [toast,setToast]=useState('');
   useEffect(()=>{try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));}catch{}},[data]);
   useEffect(()=>{if(!toast)return;const timer=setTimeout(()=>setToast(''),3200);return()=>clearTimeout(timer)},[toast]);
@@ -46,7 +48,10 @@ export function DemoProvider({children}){
     return countAnswers(draft)>0 || draft?.comment?.trim() ? 'In progress':'Not started';
   },[data]);
   const toggleSurvey=id=>setData(prev=>({...prev,surveyLive:{...prev.surveyLive,[id]:!prev.surveyLive[id]}}));
+  const saveSurvey=survey=>setData(prev=>({...prev,surveyDrafts:[...(prev.surveyDrafts||[]).filter(s=>s.id!==survey.id),survey]}));
+  const setCatalog=catalog=>setData(prev=>({...prev,catalog}));
+  const releaseDraft=id=>setData(prev=>{const draft=(prev.surveyDrafts||[]).find(s=>s.id===id);if(!draft)return prev;return {...prev,surveyDrafts:prev.surveyDrafts.map(s=>s.id===id?{...s,state:'live'}:s),surveyLive:{...prev.surveyLive,[draft.type]:true}};});
   const reset=()=>{setData(freshState());setToast('Demo data reset.');};
-  return <DemoContext.Provider value={{data,updateDraft,submit,status,toggleSurvey,reset,toast,notify:setToast}}>{children}</DemoContext.Provider>;
+  return <DemoContext.Provider value={{data,updateDraft,submit,status,toggleSurvey,saveSurvey,setCatalog,releaseDraft,reset,toast,notify:setToast}}>{children}</DemoContext.Provider>;
 }
 export function useDemo(){const ctx=useContext(DemoContext);if(!ctx)throw new Error('Missing DemoProvider');return ctx;}

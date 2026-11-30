@@ -16,7 +16,7 @@ export default function Auth({recovery=false}) {
   function onLogin(e){e.preventDefault();navigate(staff?'/staff/dashboard':'/student/dashboard')}
   function onRecovery(e){e.preventDefault();setShowRecovery(true)}
 
-  return <div className="login-layout route-enter">
+  return <div className="login-layout route-enter"><a className="skip-link" href="#main-content">Skip to sign-in form</a>
     <aside className="login-brand">
       <SchoolIdentity/>
       <div className="login-brand-inner">
@@ -28,12 +28,12 @@ export default function Auth({recovery=false}) {
         <div className="brand-foot">{staff?'STAFF':'STUDENT'} PORTAL&nbsp; / &nbsp;ACADEMIC EVALUATION</div>
       </div>
     </aside>
-    <main className="login-content">
+    <main id="main-content" className="login-content">
       <div className="login-stack">
         <div className="auth-card">
           <p className="eyebrow">{recovery?'ACCOUNT RECOVERY':staff?'STAFF ACCESS':'WELCOME TO EDUTRACK'}</p>
           <h2>{recovery?'Forgot password?':'Welcome back'}</h2>
-          <p className="auth-desc">{recovery?'Enter your registered email and school ID. School staff will help you reset your password.':staff?'Sign in as Dr. Julian Vance.':'Sign in to your student evaluation portal.'}</p>
+          <p className="auth-desc">{recovery?'Enter your registered email and school ID. School staff will help you reset your password.':staff?'Sign in as Staff.':'Sign in to your student evaluation portal.'}</p>
           {recovery ? <>
             <div className="recovery-tip"><strong>Before you submit</strong><span>Use the email and school ID registered with your school.</span></div>
             <form onSubmit={onRecovery}>
@@ -51,7 +51,7 @@ export default function Auth({recovery=false}) {
             </div>
             <form onSubmit={onLogin}>
               <label className="field-label" htmlFor="login-id">{staff?'Email or Employee ID':'Learner Reference Number (LRN)'}</label>
-              <input id="login-id" className="text-field" required autoComplete="username" defaultValue={staff?'JVANCE001':STUDENT_LRN}/>
+              <input id="login-id" className="text-field" required pattern={staff?undefined:"[0-9]{12}"} title={staff?undefined:"Enter a 12-digit Learner Reference Number"} autoComplete="username" defaultValue={staff?'JVANCE001':STUDENT_LRN}/>
               <label className="field-label field-spaced" htmlFor="login-pass">Password</label>
               <div className="password-wrap">
                 <input id="login-pass" className="text-field" type={showPassword?'text':'password'} defaultValue="edutrack123" autoComplete="current-password" required/>

@@ -1,47 +1,57 @@
-# EduTrack — HCI Frontend Prototype
+# EduTrack — HCI Final Prototype
 
-EduTrack is a student evaluation UI prototype for **Lagonoy High School Inc.**, based on the revised 28-screen design. Built using **React + Vite** with sample data only—no backend, database, or real authentication.
+**EduTrack** is a frontend-only academic evaluation prototype for Lagonoy High School Inc. Built with **React 19, Vite 7, and CSS** to demonstrate user-centered interaction design. There is **no backend, database, or real login**. All displayed student names, evaluation scores, and survey data are mock/demo content.
 
-## Git Repository Link
+## Run locally (VS Code)
 
-**GitHub repository:** `https://github.com/edrianKim5/EduTrack`
-
-
-The repository should contain both the **project files** (`src/`, `public/`, `package.json`, and deployment workflow) and the **documentation of prompts used** in [`docs/PROMPT_LOG.md`](docs/PROMPT_LOG.md). Commit and push the new documentation files to include them in the online repository.
-
-## Run Locally
-
-Requires a supported Node.js version for the included Vite release.
+1. Open this folder in VS Code.
+2. Install [Node.js](https://nodejs.org/) if necessary (Node 20.19+ or 22.12+ for Vite 7).
+3. Run:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the local address displayed by Vite (usually `http://localhost:5173/`).
+4. Open the local URL shown in the terminal (usually `http://localhost:5173`).
 
-## Try the Demo
+**Demo login:** Choose **Student** or **Staff**, then click **Sign in**. The fields are prefilled and don't contact a server.
 
-Choose **Student** or **Staff** on the login screen, use the prefilled demo fields, and select **Sign in**. Students can rate teachers and facilities, save drafts, and submit responses. Staff can view the dashboard, release or lock surveys, and explore results. Demo changes are stored in the current browser using `localStorage`.
+## What to demonstrate
 
-## Project Structure
+**Student:** login → dashboard → select grade/subject/teacher → answer ratings → optional feedback → submit; view evaluation history; facilities evaluation; class adviser/general staff questionnaires after staff release.
 
-- `src/pages/` — authentication, student and staff screens
-- `src/components/` — shared UI components
-- `src/context/` — demo application state
-- `src/data/` — mock evaluation content
-- `src/styles/` — styling, animations and revised theme
-- `public/assets/` — school seal and EduTrack logo
-- `docs/PROMPT_LOG.md` — AI-assisted development prompts and outcomes
+**Staff:** dashboard → release or lock a survey → create/edit a local survey draft → manage senior high subject availability → results → teacher/adviser rankings → teacher profiles. Survey drafts and demo settings are saved in this browser via `localStorage`.
 
-## Push Changes to GitHub
+## GitHub repository
 
-From the existing Git-connected EduTrack folder in VS Code:
+**Repository:** Replace with your actual GitHub URL: `https://github.com/YOUR-USERNAME/YOUR-REPOSITORY`
+
+To publish changes from VS Code:
 
 ```bash
 git add -A
-git commit -m "Document project repository and development prompts"
+git commit -m "Update EduTrack HCI final prototype"
 git push
 ```
 
-For GitHub Pages, choose **Settings → Pages → GitHub Actions**. The included workflow builds and publishes the Vite project. To check the build locally, run `npm run build`.
+For GitHub Pages, use **Settings → Pages → Source: GitHub Actions**. The workflow is in `.github/workflows/deploy.yml`. GitHub Pages hosts the Vite build (`dist/`), not the source directory.
+
+## Documentation for HCI final presentation
+
+- [`docs/HCI_FINAL_GUIDE.md`](docs/HCI_FINAL_GUIDE.md): sections 1–11 mapped to the presentation template
+- [`docs/IMPLEMENTATION_MAP.md`](docs/IMPLEMENTATION_MAP.md): updated Figma page-to-React feature map
+- [`docs/ACCESSIBILITY_CHECKLIST.md`](docs/ACCESSIBILITY_CHECKLIST.md): WCAG POUR checks and audit instructions
+- [`docs/templates/usability-task-results.csv`](docs/templates/usability-task-results.csv): eight task scenarios to record *actual* initial/final outcomes
+- [`docs/templates/feedback-observations.csv`](docs/templates/feedback-observations.csv): observations, severity and refinements
+- [`docs/screenshots/`](docs/screenshots/): reference comparisons from the supplied initial/final designs
+- [`docs/PROMPT_LOG.md`](docs/PROMPT_LOG.md): development prompts and revisions
+
+**Important:** No usability participant results or Lighthouse/WAVE scores have been invented. Measure them on your deployed/local prototype and fill the templates before presenting.
+
+## Notes
+
+- React Router uses hash URLs, so refreshing GitHub Pages subroutes still works.
+- Browser storage saves drafts on this device only; it does not actually anonymize or transmit data.
+- The UI is a demonstration. Do not enter actual student personal information.
+- `npm run build` checks the production build; run it before pushing. `npm run contrast` prints contrast ratios for a few key text/background combinations (not a full WCAG audit).
