@@ -1,6 +1,6 @@
 # EduTrack — HCI Final Prototype
 
-**EduTrack** is a frontend-only academic evaluation prototype for Lagonoy High School Inc. Built with **React 19, Vite 7, and CSS** to demonstrate user-centered interaction design. There is **no backend, database, or real login**. All displayed student names, evaluation scores, and survey data are mock/demo content.
+**EduTrack** is a responsive, frontend-only academic evaluation prototype for Lagonoy High School Inc. Built with **React 19, Vite 7, and CSS** to demonstrate user-centered interaction design. There is **no backend, database, or real login**. All displayed student names, evaluation scores, and survey data are mock/demo content.
 
 ## Run locally (VS Code)
 
@@ -16,6 +16,16 @@ npm run dev
 4. Open the local URL shown in the terminal (usually `http://localhost:5173`).
 
 **Demo login:** Choose **Student** or **Staff**, then click **Sign in**. The fields are prefilled and don't contact a server.
+
+## Mobile and tablet support
+
+The same React app now adapts to phones, tablets and desktops. Mobile improvements include:
+
+- Slide-out staff navigation (hamburger menu, backdrop, Escape key and keyboard focus management).
+- Student and staff tables displayed as readable cards on narrow screens.
+- Stacked forms and dashboards, larger rating/tap targets, readable dialogs and reduced-motion support.
+
+Use the browser's device emulator to check common widths (320, 375, 430, 768, 1024 and 1366 px). The testing guide is in [`docs/RESPONSIVE_QA.md`](docs/RESPONSIVE_QA.md).
 
 ## What to demonstrate
 
@@ -46,6 +56,7 @@ For GitHub Pages, use **Settings → Pages → Source: GitHub Actions**. The wor
 - [`docs/templates/feedback-observations.csv`](docs/templates/feedback-observations.csv): observations, severity and refinements
 - [`docs/screenshots/`](docs/screenshots/): reference comparisons from the supplied initial/final designs
 - [`docs/PROMPT_LOG.md`](docs/PROMPT_LOG.md): development prompts and revisions
+- [`docs/RESPONSIVE_QA.md`](docs/RESPONSIVE_QA.md): mobile/tablet testing steps
 
 **Important:** No usability participant results or Lighthouse/WAVE scores have been invented. Measure them on your deployed/local prototype and fill the templates before presenting.
 

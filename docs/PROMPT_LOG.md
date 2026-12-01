@@ -36,3 +36,9 @@ These related prompts guided setup and troubleshooting rather than introducing n
 **Source materials:** the revised 80-page EduTrack Figma-export PDF and five-page HCI final presentation template.
 
 **Implementation notes:** Added teacher-selection and evaluation-history flows; class adviser/general-staff questionnaires; staff survey creation/editing; subject catalog management; teacher/adviser rankings and individual profiles; improved focus/dialog behavior; before/after screenshots and documentation templates for testing, audit, and presentation. All results remain mock/demo data. No user-study or accessibility scores were generated as claims.
+
+## Responsive design refinement — 1 December 2026
+
+**User prompt:** "Seems like mobile view is kind of broken, could you fix it for me so that it's dynamic and easily accessible on multiple devises"
+
+**Changes:** Added a responsive design layer for phones/tablets, transformed evaluation tables into mobile cards, improved the staff menu, form controls, metrics, dialogs and focus handling. Kept the original desktop design.

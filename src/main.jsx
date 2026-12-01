@@ -12,6 +12,7 @@ import {TeacherRankings,TeacherProfile} from './pages/Rankings';
 import './styles/main.css';
 import './styles/theme-2026.css';
 import './styles/final-hci.css';
+import './styles/responsive.css';
 
 function App(){return <><Routes>
   <Route path="/" element={<Navigate to="/login/student" replace/>}/>
