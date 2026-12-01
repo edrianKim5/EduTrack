@@ -69,20 +69,60 @@ input, select, textarea { max-inline-size: 100%; }
 }
 
 @media (max-width: 760px) {
-  /* Login: compressed identity block lets the sign-in form appear sooner. */
+  /* Mobile landing header: school identity + EduTrack wordmark share ONE row.
+     display:contents flattens the decorative wrapper only at phone/tablet widths;
+     the original desktop markup and two-column design remain unchanged. */
   .login-layout { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
-  .login-brand { display: block; padding: 80px 18px 16px; flex: 0 0 auto; }
-  .login-brand > .school-identity { top: 15px; left: 18px; }
-  .school-identity { gap: 6px; }
-  .school-identity img { width: 44px; height: 44px; }
-  .school-identity span { font-size: 15px; }
-  .login-brand-inner { max-width: 500px; }
-  .edutrack-wordmark { width: min(230px,70vw); }
-  .login-brand h1 { font-size: clamp(23px,5.2vw,30px); margin: 12px 0 8px; line-height: 1.12; }
+  .login-brand {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'school wordmark' 'headline headline' 'intro intro';
+    gap: 7px 10px;
+    align-items: center;
+    padding: 12px 18px 13px;
+    flex: 0 0 auto;
+  }
+  .login-brand > .school-identity {
+    position: static;
+    grid-area: school;
+    min-width: 0;
+    gap: 5px;
+    display: flex;
+    align-items: center;
+  }
+  .login-brand > .school-identity img { width: 38px; height: 38px; flex: 0 0 38px; }
+  .login-brand > .school-identity span {
+    min-width: 0;
+    font-size: clamp(10px, 2.8vw, 13px);
+    line-height: 1.2;
+    overflow-wrap: normal;
+  }
+  .login-brand-inner { display: contents; }
+  .login-brand-inner > .edutrack-wordmark {
+    grid-area: wordmark;
+    justify-self: end;
+    width: min(100%, 205px);
+    height: auto;
+    max-height: 52px;
+    object-fit: contain;
+    object-position: right center;
+  }
+  .login-brand h1 {
+    grid-area: headline;
+    font-size: clamp(20px, 4.8vw, 25px);
+    line-height: 1.14;
+    margin: 0;
+  }
   .login-brand h1 br { display: none; }
-  .login-brand-inner > p { font-size: 14px; line-height: 1.35; }
+  .login-brand-inner > p {
+    grid-area: intro;
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.4;
+    max-width: 100%;
+  }
   .login-brand .brand-message, .login-brand .brand-foot { display: none; }
-  .login-content { flex: 1; align-items: flex-start; padding: 20px 15px max(30px, env(safe-area-inset-bottom)); }
+  .login-content { flex: 1; align-items: flex-start; padding: 12px 15px max(30px, env(safe-area-inset-bottom)); }
   .login-stack { margin: 0 auto; }
   .auth-card { padding: 23px 20px 25px; border-radius: 17px; }
   .auth-card h2 { font-size: 29px; }
@@ -168,6 +208,17 @@ input, select, textarea { max-inline-size: 100%; }
   .mobile-card-table tbody td::before { content: attr(data-label); font-size: 11px; line-height: 1.5; font-weight: 700; letter-spacing: .05em; color: #46647c; align-self: center; }
   .mobile-card-table tbody td strong { font-size: 14px; }
   .mobile-card-table tbody td small { font-size: 12px; grid-column: 2; margin-top: -6px; }
+  /* Status chips should NOT stretch across the value column of card-style tables. */
+  .mobile-card-table tbody td .badge {
+    justify-self: center;
+    align-self: center;
+    inline-size: 120px;
+    max-inline-size: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
   .mobile-card-table tbody td .btn { min-width: 0; width: 100%; text-align: center; padding-inline: 10px; white-space: normal; }
   .mobile-card-table tbody td[colspan] { display: block; padding: 24px 12px!important; text-align: center!important; }
   .mobile-card-table tbody td[colspan]::before { display: none; }

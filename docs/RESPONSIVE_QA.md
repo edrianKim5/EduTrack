@@ -1,4 +1,4 @@
-# Responsive UI QA — EduTrack v3.1
+# Responsive UI QA — EduTrack v3.1.1
 
 The final frontend uses the existing React + Vite setup, mock data and navy/white design. Changes target layout and accessibility; they do not add a backend.
 
@@ -14,6 +14,15 @@ The final frontend uses the existing React + Vite setup, mock data and navy/whit
 | 1366 px | Desktop | Existing Figma-style desktop layout remains |
 
 A **static representative layout fixture** was checked in headless Chromium at the above widths for login, student list, rating wizard, staff dashboard and survey manager. The fixture showed no horizontal document overflow. This is a CSS layout check only, **not a full React application end-to-end test**.
+
+## December 1 refinement checks
+
+The next mobile iteration specifically corrects two issues:
+
+- At widths 320, 375, 430, and 600 px, the school seal/name and EduTrack wordmark occupy the **same top row**. The login form starts higher, including on the account-recovery route (which shares the login layout).
+- Student and staff **table status badges** are now centered, with a 120 px preferred width and a 100% maximum so they fit narrower cells.
+
+A static fixture with the actual project stylesheet and the two project logo assets was checked in headless Chromium at 320, 375, 430, 600, 768, and 1024 px. No page overflow was detected, and the badge width was checked on mobile cards. This is a layout test, not a full React end-to-end test.
 
 ## Verify on your own running app
 

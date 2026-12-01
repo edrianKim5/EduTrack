@@ -19,6 +19,8 @@ npm run dev
 
 ## Mobile and tablet support
 
+**v3.1.1 fixes:** Status badges are now compact and centered in mobile evaluation cards. On login/recovery, the Lagonoy High School name and seal sit beside the EduTrack logo, reducing header height and bringing the sign-in form higher on the screen. Desktop styling is unchanged.
+
 The same React app now adapts to phones, tablets and desktops. Mobile improvements include:
 
 - Slide-out staff navigation (hamburger menu, backdrop, Escape key and keyboard focus management).

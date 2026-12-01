@@ -21,7 +21,7 @@ export default function Auth({recovery=false}) {
       <SchoolIdentity/>
       <div className="login-brand-inner">
         <Brand large/>
-        <h1>Quality education<br/>through insight.</h1>
+        <h1>Quality education<br/>{' '}through insight.</h1>
         <p>{staff?'Turn student feedback into meaningful improvements. Manage evaluations and discover where your school can grow.':'Your voice helps shape a better school. Share honest, anonymous feedback on teaching, facilities, and support.'}</p>
         <div className="brand-message"><strong>{noteTitle}</strong><span>{noteCopy}</span></div>
         <div className="brand-message secondary-message"><strong>Need help with your account?</strong><span>Visit the school computer laboratory for assistance.</span></div>
