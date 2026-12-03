@@ -48,3 +48,9 @@ These related prompts guided setup and troubleshooting rather than introducing n
 **User request:** “so found some problems on the mobile view: 1. Status badges stretches too much to fit the card. (maybe center it and make the badge width fixed) 2. Landing/Login page the header is kind of unorganized. Since the lagonoy name and logo is at the top and the edutrack logo is right bellow it, is it possible to make them side by side to not take up too much space. Since when they go to the landing page half the screen is the header.”
 
 **Changes:** Kept the existing React components and desktop layout, restricted mobile status badge widths, centered chips in card cells, and placed the school's identity alongside the EduTrack wordmark on mobile. Adjusted the header spacing so the login form appears higher on phones.
+
+
+### December 3, 2026 — Flexible survey forms (v3.2)
+**User request:** “All of the fields are drop downs which is not accurate since the surveys won’t be fixed and will be changable. I suggest you change the input form from mostly dropdown to mixed input.”
+
+**Implementation:** Replaced fixed survey title, question text, category and deadline dropdowns with text fields, text areas and date input. Added grade multi-select, choice/rating/text question formats, multiple-choice option editing, required toggles, draft validation and an in-page preview. Current mock student forms remain separate from user-created drafts.

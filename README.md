@@ -19,7 +19,7 @@ npm run dev
 
 ## Mobile and tablet support
 
-**v3.1.1 fixes:** Status badges are now compact and centered in mobile evaluation cards. On login/recovery, the Lagonoy High School name and seal sit beside the EduTrack logo, reducing header height and bringing the sign-in form higher on the screen. Desktop styling is unchanged.
+**v3.1.1 mobile fixes:** Status badges are now compact and centered in mobile evaluation cards. On login/recovery, the Lagonoy High School name and seal sit beside the EduTrack logo, reducing header height and bringing the sign-in form higher on the screen. Desktop styling is unchanged.
 
 The same React app now adapts to phones, tablets and desktops. Mobile improvements include:
 
@@ -28,6 +28,20 @@ The same React app now adapts to phones, tablets and desktops. Mobile improvemen
 - Stacked forms and dashboards, larger rating/tap targets, readable dialogs and reduced-motion support.
 
 Use the browser's device emulator to check common widths (320, 375, 430, 768, 1024 and 1366 px). The testing guide is in [`docs/RESPONSIVE_QA.md`](docs/RESPONSIVE_QA.md).
+
+## Flexible survey builder (v3.2)
+
+Go to **Staff → Survey manager → Create survey**. The form now uses a mixture of controls, instead of fixed preset dropdowns:
+
+- **Type:** custom survey title and optional instructions.
+- **Choose:** the evaluation category, one or more grade levels, and a response deadline using a date picker.
+- **Write:** your own question text and category (category suggestions are optional).
+- **Select:** a 1–5 rating, multiple-choice, or short-answer format for each question; add/remove multiple-choice options and mark questions as required or optional.
+- **Preview** your questionnaire, then **Save draft**. Open it from the Survey manager to edit again.
+
+Validation prevents saving blank titles, empty grade audiences, missing deadlines, unanswered question text, or incomplete multiple-choice options. New surveys begin with an empty title and an editable question, not fixed question presets.
+
+This is an **HCI frontend demonstration**: custom surveys and draft versions are saved in this browser using `localStorage`. The student evaluation pages still use the original demo question sets; releasing a custom survey marks its evaluation category as available but does not dynamically replace those student questions. No responses are transmitted to a server.
 
 ## What to demonstrate
 

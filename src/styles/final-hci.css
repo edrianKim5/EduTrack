@@ -101,3 +101,46 @@ a,button,input,select,textarea{touch-action:manipulation;}
 .auth-desc,.role-tab,.auth-card .eyebrow,.recovery-tip span,.brand-foot,.brand small,.profile-label small,.rating-legend span,.module-card.disabled h2,.td-muted,.metric-card p,.metric-card small,.activity-entry span,.watch-item p,.chart-col span,.result-grid small,.feedback-panel>p,.response-comment>p,.saved-label,.rating-label,.staff-crumb,.staff-form-heading .subtle-breadcrumb{color:#506a81;}
 .auth-help,.recovery-steps-grid span,.recovery-steps>.eyebrow{color:#e2edf8;}
 :where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #f1b33c!important;outline-offset:3px!important;box-shadow:0 0 0 2px #14375a,0 0 0 6px rgba(241,179,60,.42)!important;}
+
+/* v3.2: Flexible survey creation and editing */
+.editor-heading-help{margin-top:8px;font-size:14px;color:#516b82;max-width:580px;line-height:1.5;}
+.survey-builder .editor-panel .panel-heading p{margin-top:6px;}
+.editor-wide{grid-column:1 / -1;}
+.form-group .editor-textarea,.editor-textarea{height:auto;min-height:90px;resize:vertical;line-height:1.5;}
+.required-mark{color:#a8362a;}
+.field-helper{font-size:12px;color:#506a81;line-height:1.4;}
+.grade-audience-field{min-width:0;}
+.grade-checks{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.grade-check{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;border-radius:9px;border:1px solid #cbd9e6;background:#f6f9fc;color:#1b4063;cursor:pointer;font-size:14px;font-weight:600;min-height:44px;}
+.grade-check input{accent-color:#102e4f;width:16px;height:16px;flex:0 0 auto;}
+.grade-check-selected{background:#e6effa;border-color:#6487a8;}
+.editor-question-fields-flex{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:15px;margin-bottom:17px;}
+.editor-question-top>.btn{flex:0 0 auto;}
+.question-required-toggle{display:inline-flex;align-items:center;gap:9px;cursor:pointer;margin:18px 0 12px;color:#234b70;font-weight:600;font-size:14px;min-height:36px;}
+.question-required-toggle input{width:18px;height:18px;accent-color:#102e4f;}
+.question-choice-editor{border:1px solid #d6e2ed;background:#fff;padding:16px;border-radius:12px;margin-top:16px;}
+.question-choice-editor .panel-heading{margin-bottom:13px;}
+.choice-edit-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:9px;}
+.choice-edit-row .text-field{min-width:0;}
+.editor-bottom-actions{display:flex;gap:12px;justify-content:flex-end;margin:20px 0;flex-wrap:wrap;}
+.survey-preview{margin-top:26px;}
+.survey-preview-header{padding:17px 20px;background:#eaf2fb;border-radius:12px;margin-top:15px;margin-bottom:8px;}
+.survey-preview-header h3{font-size:20px;margin-bottom:6px;color:#102e4f;overflow-wrap:anywhere;}
+.survey-preview-header p{line-height:1.5;margin:0 0 7px;white-space:pre-wrap;}
+.survey-preview-header small{color:#516b82;}
+.preview-question{padding:20px 0;border-bottom:1px solid #dce6ef;}
+.preview-question>div:first-child{display:grid;gap:7px;}
+.preview-question strong{color:#173b61;overflow-wrap:anywhere;}
+.preview-question span,.preview-question small{font-size:12px;color:#506a81;}
+.preview-rating{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px;}
+.preview-rating-btn{width:46px;height:46px;background:#fff;border:1px solid #b7ccdf;border-radius:9px;color:#143856;font-weight:700;cursor:pointer;}
+.preview-rating-btn.selected{background:#102e4f;color:#fff;border-color:#102e4f;}
+.preview-choices{display:grid;gap:10px;margin-top:14px;}
+.preview-choices label{display:flex;align-items:center;gap:9px;min-height:35px;cursor:pointer;}
+.preview-choices input{width:18px;height:18px;accent-color:#102e4f;}
+.preview-question>.editor-textarea{margin-top:14px;}
+@media(max-width:760px){.editor-question-fields-flex{grid-template-columns:1fr;}.editor-bottom-actions>.btn{flex:1 1 170px;}.grade-check{flex:0 0 auto;}.survey-builder .staff-form-heading .heading-actions{width:100%;}.survey-builder .staff-form-heading .heading-actions>.btn{flex:1 1 125px;}}
+@media(max-width:420px){.grade-checks{gap:6px;}.grade-check{padding:9px;font-size:13px;}.choice-edit-row{grid-template-columns:minmax(0,1fr);}.choice-edit-row .btn{justify-self:start;}.editor-question-top{align-items:flex-start;}.editor-question-top>.btn{font-size:12px;}}
+.draft-entry-summary{display:grid;flex:1 1 220px;gap:4px;min-width:0;}
+.draft-entry-summary strong{font-weight:650;color:#173b61;overflow-wrap:anywhere;}
+.draft-entry-summary small{color:#506a81;font-size:12px;}
